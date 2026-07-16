@@ -1,26 +1,161 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-poppins);
+  --font-accent: var(--font-caveat);
+  --font-display: var(--font-playfair);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-teal: var(--teal);
+  --color-teal-light: var(--teal-light);
+  --color-cream: var(--cream);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-fade-up: fade-up 0.8s ease forwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.75rem;
+
+  /* Brand palette — deep teal / gold / cream, matching the Upskill With Me identity */
+  --teal: #123b48;
+  --teal-light: #1f5b6e;
+  --gold: #d6a11c;
+  --gold-light: #e8c468;
+  --cream: #fbf7ee;
+
+  --background: #fbf7ee;
+  --foreground: #14323d;
+  --card: #ffffff;
+  --card-foreground: #14323d;
+  --popover: #ffffff;
+  --popover-foreground: #14323d;
+  --primary: #d6a11c;
+  --primary-foreground: #14323d;
+  --secondary: #14323d;
+  --secondary-foreground: #fbf7ee;
+  --muted: #f1ead9;
+  --muted-foreground: #5b6b70;
+  --accent: #e8c468;
+  --accent-foreground: #14323d;
+  --destructive: #c0392b;
+  --destructive-foreground: #fbf7ee;
+  --border: #e4dcc8;
+  --input: #e4dcc8;
+  --ring: #d6a11c;
+}
+
+.dark {
+  --background: #0c2029;
+  --foreground: #f5efdf;
+  --card: #173a48;
+  --card-foreground: #f5efdf;
+  --popover: #1a3f4c;
+  --popover-foreground: #f5efdf;
+  --primary: #e8c468;
+  --primary-foreground: #0e262e;
+  --secondary: #1f5b6e;
+  --secondary-foreground: #f5efdf;
+  --muted: #1a3f4b;
+  --muted-foreground: #9fb4b9;
+  --accent: #1f5b6e;
+  --accent-foreground: #f5efdf;
+  --destructive: #e5534b;
+  --destructive-foreground: #0e262e;
+  --border: rgba(245, 239, 223, 0.16);
+  --input: rgba(245, 239, 223, 0.15);
+  --ring: #e8c468;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .container-brand {
+    @apply mx-auto w-full max-w-[1280px] px-6 md:px-10;
+  }
+  .section-spacing {
+    @apply py-[60px] md:py-20 lg:py-[120px];
+  }
+  .text-balance-pretty {
+    text-wrap: balance;
+  }
+  .glow-gold {
+    box-shadow: 0 0 60px -12px rgba(214, 161, 28, 0.45);
+  }
+  .glow-gold-sm {
+    box-shadow: 0 0 28px -8px rgba(214, 161, 28, 0.55);
+  }
+  .surface-card {
+    @apply border border-border bg-card shadow-sm dark:shadow-black/30 dark:ring-1 dark:ring-cream/5;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--teal);
 }

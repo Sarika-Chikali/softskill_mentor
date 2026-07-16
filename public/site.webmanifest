@@ -1,0 +1,13 @@
+{
+  "name": "Upskill With Me — Avina Manuel",
+  "short_name": "Upskill With Me",
+  "description": "Soft skills mentor & corporate trainer — communication, leadership, and emotional intelligence workshops.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf7ee",
+  "theme_color": "#123b48",
+  "icons": [
+    { "src": "/icon.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/apple-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
